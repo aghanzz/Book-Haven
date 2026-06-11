@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHaven — Read More, Live Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <a href="#" class="logo">📚 Book<span>Haven</span></a>
+    <nav class="nav-links">
+      <a href="#books">Books</a>
+      <a href="#why">Why Read</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <button class="btn btn-primary" onclick="openPricing()">Join Now</button>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-tag">⭐ Trusted by 12,000+ readers</p>
+      <h1>One book can change your <em>entire life.</em></h1>
+      <p class="hero-sub">
+        Unlimited access to the world's best self-development books.
+        Read the first chapter of any book <strong>free</strong> — no card needed.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="scrollToBooks()">Start Reading Free</button>
+        <button class="btn btn-ghost btn-lg" onclick="openPricing()">See Plans</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>8+</strong><span>Bestsellers</span></div>
+        <div><strong>4.9★</strong><span>Avg. rating</span></div>
+        <div><strong>15 min</strong><span>a day is enough</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="assets/librarynew.png" alt="Cozy library" />
+    </div>
+  </section>
+
+  <!-- ===== BOOKS ===== -->
+  <section class="books-section" id="books">
+    <h2 class="section-title">This Month's <em>Must-Reads</em></h2>
+    <p class="section-sub">Tap any book — the first chapter is always free.</p>
+    <div class="book-grid" id="bookGrid"><!-- rendered by script.js --></div>
+  </section>
+
+  <!-- ===== WHY READ ===== -->
+  <section class="why-section" id="why">
+    <div class="why-img">
+      <img src="book_lover.svg" alt="Person reading a book" />
+    </div>
+    <div class="why-text">
+      <h2 class="section-title">Why readers <em>win</em></h2>
+      <ul class="why-list">
+        <li><strong>Readers earn more.</strong> CEOs read 4–5 books a month. Coincidence? Probably not.</li>
+        <li><strong>15 minutes a day</strong> = about 20 books a year. Tiny habit, massive change.</li>
+        <li><strong>Cheaper than coffee.</strong> One membership costs less than two lattes a month.</li>
+        <li><strong>Read anywhere.</strong> Phone, laptop, tablet — your library follows you.</li>
+      </ul>
+      <button class="btn btn-primary btn-lg" onclick="openPricing()">Become a Reader</button>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <h2 class="section-title">What our <em>members</em> say</h2>
+    <div class="testimonial-grid">
+      <figure class="testimonial">
+        <blockquote>"Atomic Habits alone was worth the membership. I finally stopped procrastinating."</blockquote>
+        <figcaption>— Sarah, Student</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>"I read more in 2 months here than in the last 3 years. The free chapters got me hooked."</blockquote>
+        <figcaption>— Daniel, Designer</figcaption>
+      </figure>
+      <figure class="testimonial">
+        <blockquote>"The Psychology of Money changed how I save. Best $4 I spend every month."</blockquote>
+        <figcaption>— Amira, Entrepreneur</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing-section" id="pricing">
+    <h2 class="section-title">Simple <em>pricing</em></h2>
+    <p class="section-sub">Cancel anytime. First chapter of every book is always free.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Free</h3>
+        <p class="price">$0<span>/forever</span></p>
+        <ul>
+          <li>✅ First chapter of every book</li>
+          <li>✅ Reading list</li>
+          <li>❌ Full books</li>
+        </ul>
+        <button class="btn btn-ghost" onclick="scrollToBooks()">Start Free</button>
+      </div>
+      <div class="price-card featured">
+        <p class="badge">MOST POPULAR</p>
+        <h3>Monthly</h3>
+        <p class="price">$3.99<span>/month</span></p>
+        <ul>
+          <li>✅ Unlimited full books</li>
+          <li>✅ New books every month</li>
+          <li>✅ Read on any device</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openPayment('Monthly', 3.99)">Get Monthly</button>
+      </div>
+      <div class="price-card">
+        <h3>Yearly</h3>
+        <p class="price">$29.99<span>/year</span></p>
+        <p class="save-note">Save 37% 🎉</p>
+        <ul>
+          <li>✅ Everything in Monthly</li>
+          <li>✅ 2 months free</li>
+          <li>✅ Offline downloads</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openPayment('Yearly', 29.99)">Get Yearly</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>📚 BookHaven — Read more, live better.</p>
+    <p class="footer-small">Demo project built with HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <!-- ===== READER MODAL (free chapter / locked) ===== -->
+  <div class="modal-overlay" id="readerModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('readerModal')">✕</button>
+      <div class="reader-head">
+        <img id="readerCover" src="" alt="Book cover" />
+        <div>
+          <h3 id="readerTitle"></h3>
+          <p id="readerAuthor" class="muted"></p>
+          <p id="readerRating" class="rating"></p>
+        </div>
+      </div>
+      <div class="reader-body">
+        <h4 id="chapterLabel">Chapter 1 — Free Preview</h4>
+        <p id="readerText"></p>
+        <div class="paywall" id="paywall">
+          <div class="paywall-fade"></div>
+          <p>🔒 You've reached the end of the free preview.</p>
+          <button class="btn btn-primary" onclick="closeModal('readerModal'); openPricing()">Unlock the Full Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAYMENT MODAL (demo only) ===== -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal modal-small">
+      <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+      <h3>Checkout — <span id="planName"></span></h3>
+      <p class="muted">Demo checkout. No real payment is processed.</p>
+      <form id="paymentForm" onsubmit="return processPayment(event)">
+        <label>Name on card
+          <input type="text" placeholder="Ghani A." required />
+        </label>
+        <label>Card number
+          <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" required />
+        </label>
+        <div class="form-row">
+          <label>Expiry
+            <input type="text" placeholder="12/27" maxlength="5" required />
+          </label>
+          <label>CVC
+            <input type="text" placeholder="123" maxlength="3" required />
+          </label>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Pay <span id="planPrice"></span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal modal-small success">
+      <p class="success-icon">🎉</p>
+      <h3>Welcome to BookHaven!</h3>
+      <p class="muted">Your membership is active. Every book is now unlocked.</p>
+      <button class="btn btn-primary" onclick="closeModal('successModal'); scrollToBooks()">Start Reading</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
